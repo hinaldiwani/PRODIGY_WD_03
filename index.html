@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic-Tac-Toe | 2-Player &amp; Smart AI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game-container">
+    <!-- Header Section -->
+    <header class="game-header">
+      <h1>Tic-Tac-Toe</h1>
+      <p class="subtitle">Play with a friend or challenge the unbeatable AI</p>
+    </header>
+
+    <!-- Game Mode Toggle -->
+    <section class="controls-bar" aria-label="Game mode selection">
+      <div class="mode-toggle" role="group" aria-label="Select game mode">
+        <button
+          type="button"
+          id="mode-pvp"
+          class="mode-btn active"
+          data-mode="pvp"
+          aria-pressed="true"
+        >
+          2 Players
+        </button>
+        <button
+          type="button"
+          id="mode-ai"
+          class="mode-btn"
+          data-mode="ai"
+          aria-pressed="false"
+        >
+          vs AI
+        </button>
+      </div>
+    </section>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div id="card-x" class="score-card score-x active-turn">
+        <span id="label-x" class="score-label">Player X</span>
+        <span id="score-x" class="score-value">0</span>
+      </div>
+
+      <div id="card-draw" class="score-card score-draw">
+        <span class="score-label">Draws</span>
+        <span id="score-draw" class="score-value">0</span>
+      </div>
+
+      <div id="card-o" class="score-card score-o">
+        <span id="label-o" class="score-label">Player O</span>
+        <span id="score-o" class="score-value">0</span>
+      </div>
+    </section>
+
+    <!-- Turn & Result Status Banner -->
+    <div id="status-banner" class="status-banner turn-x" role="status" aria-live="polite">
+      <span id="status-badge" class="status-badge" aria-hidden="true">X</span>
+      <span id="status-text" class="status-text">Player X's Turn</span>
+    </div>
+
+    <!-- 3x3 Game Board -->
+    <section class="board-wrapper" aria-label="Game board">
+      <div
+        id="board"
+        class="board"
+        role="group"
+        aria-label="3 by 3 Tic-Tac-Toe board"
+        data-turn="X"
+        data-interactive="true"
+      >
+        <button type="button" class="cell" data-index="0" aria-label="Row 1, Column 1, empty"></button>
+        <button type="button" class="cell" data-index="1" aria-label="Row 1, Column 2, empty"></button>
+        <button type="button" class="cell" data-index="2" aria-label="Row 1, Column 3, empty"></button>
+        <button type="button" class="cell" data-index="3" aria-label="Row 2, Column 1, empty"></button>
+        <button type="button" class="cell" data-index="4" aria-label="Row 2, Column 2, empty"></button>
+        <button type="button" class="cell" data-index="5" aria-label="Row 2, Column 3, empty"></button>
+        <button type="button" class="cell" data-index="6" aria-label="Row 3, Column 1, empty"></button>
+        <button type="button" class="cell" data-index="7" aria-label="Row 3, Column 2, empty"></button>
+        <button type="button" class="cell" data-index="8" aria-label="Row 3, Column 3, empty"></button>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="action-buttons" aria-label="Game controls">
+      <button type="button" id="restart-btn" class="action-btn btn-primary">
+        Restart Round
+      </button>
+      <button type="button" id="reset-btn" class="action-btn btn-secondary">
+        Reset Game
+      </button>
+    </section>
+  </main>
+</body>
+</html>
